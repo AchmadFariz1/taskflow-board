@@ -24,9 +24,14 @@ axiosClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
+      const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
       const currentPath = window.location.pathname;
+      const normalizedPath =
+        basePath && currentPath.startsWith(basePath)
+          ? currentPath.slice(basePath.length) || '/'
+          : currentPath;
       const isAuthRoute =
-        currentPath === '/login' || currentPath === '/register';
+        normalizedPath === '/login' || normalizedPath === '/register';
 
       if (!isAuthRoute) {
         localStorage.removeItem('taskflow_token');
