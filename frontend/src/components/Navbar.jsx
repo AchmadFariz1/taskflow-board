@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { isDemoMode } from '../api/axiosClient';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -28,6 +29,15 @@ export default function Navbar() {
         </Link>
 
         <div className="navbar-actions">
+          {isDemoMode && (
+            <span
+              className="btn btn-secondary btn-sm"
+              style={{ cursor: 'default' }}
+              title="Data demo tersimpan di localStorage browser"
+            >
+              Mode Demo
+            </span>
+          )}
           <Link to="/projects" className="btn btn-ghost btn-sm">
             Projects
           </Link>

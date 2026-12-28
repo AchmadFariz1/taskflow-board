@@ -1,11 +1,23 @@
 import axios from 'axios';
 
+import { createDemoAdapter } from './demoApi';
+
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
+export const isDemoMode =
+  !configuredApiUrl && !import.meta.env.DEV;
+
 const axiosClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL:
+    configuredApiUrl ||
+    (import.meta.env.DEV ? 'http://localhost:5000/api' : '/api'),
   headers: {
     'Content-Type': 'application/json',
   },
 });
+
+if (isDemoMode) {
+  axiosClient.defaults.adapter = createDemoAdapter();
+}
 
 // Sisipkan JWT token pada setiap request jika tersedia
 axiosClient.interceptors.request.use(
